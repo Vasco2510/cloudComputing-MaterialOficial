@@ -1,0 +1,26 @@
+service: lambda-s3-demo
+org: ieeeutec
+
+provider:
+  name: aws
+  runtime: python3.13
+  stage: ${opt:stage, 'dev'}
+  role: arn:aws:iam::197934125902:role/LabRole # <--- usar rol ya aprobado
+  environment:
+    BUCKET_NAME: ${self:provider.stage}-mi-bucket-demo
+
+functions:
+  guardarTexto:
+    handler: handler.lambda_handler
+    events:
+      - http:
+          path: texto
+          method: post
+          cors: true
+
+resources:
+  Resources:
+    MiBucket:
+      Type: AWS::S3::Bucket
+      Properties:
+        BucketName: ${self:provider.environment.BUCKET_NAME}

@@ -1,0 +1,7 @@
+docker login -u vascobar2510
+docker tag api-employees-cors vascobar2510/api-employees-cors
+docker push vascobar2510/api-employees-cors
+docker logout
+
+docker run -d --rm --name mysql_c --network red_bd -e MYSQL_ROOT_PASSWORD=utec -p 8005:3306 -v mysql_data:/var/lib/mysql mysql:8.0
+docker run -d --rm --name adminer_c --network red_bd -p 8080:8080 adminer

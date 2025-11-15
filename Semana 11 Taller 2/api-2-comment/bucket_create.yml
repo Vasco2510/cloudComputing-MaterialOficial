@@ -1,0 +1,17 @@
+service: s3-bucket-demo
+org: ieeeutec
+
+provider:
+  name: aws
+  runtime: python3.13
+  stage: ${opt:stage, 'dev'} # Si no se pasa stage, toma 'dev'
+
+resources:
+  Resources:
+    MiBucket:
+      Type: AWS::S3::Bucket
+      Properties:
+        BucketName: ${self:provider.stage}-mi-bucket-demo
+        # Opcional: habilitar versionado
+        VersioningConfiguration:
+          Status: Enabled

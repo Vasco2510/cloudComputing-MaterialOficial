@@ -1,0 +1,6 @@
+docker login -u gcolchado
+docker tag api-students gcolchado/api-students
+docker push gcolchado/api-students
+docker logout
+
+docker run -d -p 8000:8000 gcolchado/api-students
